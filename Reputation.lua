@@ -5,9 +5,16 @@ local ns = select(2, ...)
 ---@type table<string, number>
 local factionIDs = {}
 
--- Only rows the reputation panel has expanded are listed.
+local stale = true
+
+function ns.FactionsChanged() stale = true end
+
+-- Only rows the reputation panel has expanded are listed. A name the list lacks
+-- is not looked up again until the list changes.
 ---@param name string
 local function FindFaction(name)
+	if not stale then return end
+	stale = false
 	for i = 1, C_Reputation.GetNumFactions() do
 		local data = C_Reputation.GetFactionDataByIndex(i)
 		if data then factionIDs[data.name] = data.factionID end

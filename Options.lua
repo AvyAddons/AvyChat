@@ -20,8 +20,8 @@ ns.DEFAULTS = {
 	achievements = true,
 }
 
-ns.LOCKDOWN_NOTICE = "Blizzard blocks addons from changing quest and quest reward lines in dungeons, raids, "
-	.. "encounters, Mythic+ and PvP. Those lines stay unshortened there."
+ns.LOCKDOWN_NOTICE = "Blizzard blocks addons from changing quest and quest reward lines during combat in "
+	.. "instances. Those lines stay unshortened until combat ends."
 
 ---@class OptionRow
 ---@field key string
@@ -52,7 +52,7 @@ function Options:Init()
 
 	layout:AddInitializer(
 		CreateSettingsListSectionHeaderInitializer(
-			ORANGE_FONT_COLOR:WrapTextInColorCode("Quest lines stay unshortened in instances"),
+			ORANGE_FONT_COLOR:WrapTextInColorCode("Quest lines stay unshortened during instance combat"),
 			ns.LOCKDOWN_NOTICE
 		)
 	)
@@ -68,7 +68,10 @@ function Options:Init()
 			row.label,
 			ns.DEFAULTS[row.key],
 			function() return ns.db[row.key] end,
-			function(value) ns.db[row.key] = value end
+			function(value)
+				ns.db[row.key] = value
+				ns.WatchUnits()
+			end
 		)
 		Settings.CreateCheckbox(category, setting, row.tooltip)
 	end

@@ -5,7 +5,7 @@ AvyChat is not a chat replacement. It rewrites the system lines Blizzard prints 
 
 ## Limitations
 
-Blizzard blocks addons from changing quest and quest reward lines in dungeons, raids, boss encounters, Mythic+ and PvP. Inside those, "Quest accepted", "completed", and quest money and experience lines keep Blizzard's wording. AvyChat prints a notice the first time this applies in a session.
+Blizzard blocks addons from changing quest and quest reward lines during combat in instances. Until combat ends, "Quest accepted", "completed", and quest money and experience lines keep Blizzard's wording. AvyChat prints a notice the first time this applies in a session.
 
 Loot, money, currency, reputation, experience, honor, and skill-up lines are not affected.
 

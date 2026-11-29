@@ -301,7 +301,7 @@ local RULES = {
 			"ACHIEVEMENT_BROADCAST",
 			"achievements",
 			function(c, sender, ...)
-				if select(10, ...) == UnitGUID("player") then return Line("~", "Achieved: " .. c[2]) end
+				if select(11, ...) == UnitGUID("player") then return Line("~", "Achieved: " .. c[2]) end
 				return Line("~", Player(sender) .. ": " .. c[2])
 			end,
 		},
@@ -342,7 +342,8 @@ end
 -- A line no rule can format keeps its original text.
 ---@param event string
 ---@param text string
-local function Filter(_, event, text, ...)
+---@return string?
+local function Rewrite(event, text, ...)
 	for _, rule in ipairs(COMPILED[event]) do
 		local captures = { text:match(rule.pattern) }
 		if captures[1] then
@@ -352,11 +353,23 @@ local function Filter(_, event, text, ...)
 			for i, position in ipairs(rule.order) do
 				args[position] = captures[i]
 			end
-			local line = rule.format(args, ...)
-			if line then return false, line, ... end
-			return
+			return rule.format(args, ...)
 		end
 	end
+end
+
+---@type number?, string?, string?
+local lastID, lastText, lastLine
+
+-- Every chat frame showing a message runs the filter, so the frames after the first reuse its result.
+---@param event string
+---@param text string
+local function Filter(_, event, text, ...)
+	local lineID = select(10, ...)
+	if lineID ~= lastID or text ~= lastText then
+		lastID, lastText, lastLine = lineID, text, Rewrite(event, text, ...)
+	end
+	if lastLine then return false, lastLine, ... end
 end
 
 function ns.RegisterFilters()
