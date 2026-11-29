@@ -1,0 +1,32 @@
+## Interface: 16001, 120105
+
+## Title: AvyChat
+## Notes: Shortens loot, currency, reputation, and quest lines in chat.
+## Author: Avyiel
+## Version: @project-version@
+## IconTexture: Interface\Icons\INV_Letter_15
+
+## Category: Chat
+
+## DefaultState: Enabled
+## SavedVariables: AvyChatDB
+#@alpha@
+## OptionalDeps: BugSack, BugGrabber
+#@end-alpha@
+
+## X-Date: @project-date-iso@
+## X-Category: Chat & Communication
+## X-License: MIT
+
+## X-Curse-Project-ID:
+## X-Wago-ID:
+
+Reputation.lua
+Rules.lua
+Options.lua
+Core.lua
+
+#@debug@
+## Version: DEV
+## AllowAddOnTableAccess: 1
+#@end-debug@
